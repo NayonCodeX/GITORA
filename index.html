@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gitora — Terminal &amp; Git Playground</title>
+<meta name="description" content="Gitora by NayonCodeX — a free, offline-first web terminal inspired by Termux. Run Linux-like commands, manage files, use Git, run JavaScript — all in your browser, no install, no account. Works offline as a PWA, with Bangla and English support.">
+<meta name="keywords" content="gitora, terminal, termux, git playground, web terminal, linux commands, offline terminal, PWA, Bangla terminal, NayonCodeX">
+<meta name="author" content="Nayon Ahamed — NayonCodeX">
+<meta name="theme-color" content="#0b0f0a">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/NayonCodeX/GITORA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gitora — Terminal &amp; Git Playground">
+<meta property="og:description" content="A free offline web terminal: Linux-like commands, a virtual file system, Git simulation, and a JavaScript runner — all in your browser. By NayonCodeX.">
+<meta property="og:url" content="https://github.com/NayonCodeX/GITORA">
+<meta property="og:site_name" content="Gitora">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gitora — Terminal &amp; Git Playground">
+<meta name="twitter:description" content="Free offline web terminal with Linux-like commands, Git and JavaScript — in your browser. By NayonCodeX.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">&gt;_</span>
+    <div>
+      <h1>Gitora</h1>
+      <small>Terminal &amp; Git Playground • by NayonCodeX</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="installBtn" class="btn small hidden" type="button">Install</button>
+    <button id="exportBtn" class="btn small" type="button" title="Download your virtual file system as JSON">Export FS</button>
+    <button id="importBtn" class="btn small" type="button" title="Restore a previously exported file system">Import FS</button>
+    <input id="importFile" type="file" accept="application/json,.json" class="hidden" aria-label="Import file system JSON file">
+    <button id="resetBtn" class="btn small" type="button" title="Reset the virtual file system to its fresh state">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="quickbar" aria-label="Quick commands">
+    <button class="quick" type="button" data-cmd="help">help</button>
+    <button class="quick" type="button" data-cmd="ls">ls</button>
+    <button class="quick" type="button" data-cmd="pwd">pwd</button>
+    <button class="quick" type="button" data-cmd="neofetch">neofetch</button>
+    <button class="quick" type="button" data-cmd="git status">git status</button>
+    <button class="quick" type="button" data-cmd="git log">git log</button>
+    <button class="quick" type="button" data-cmd="history">history</button>
+    <button class="quick" type="button" data-cmd="clear">clear</button>
+    <button id="helpToggle" class="quick" type="button" aria-expanded="false" aria-controls="helpPanel">Command list</button>
+  </section>
+
+  <section id="helpPanel" class="help hidden" aria-label="Command list">
+    <h2>Commands / কমান্ডসমূহ</h2>
+    <dl>
+      <dt>help</dt><dd>Show this command list</dd>
+      <dt>echo &lt;text&gt;</dt><dd>Print text — <code>echo hello &gt; file.txt</code> writes to a file, <code>&gt;&gt;</code> appends</dd>
+      <dt>pwd</dt><dd>Print the current directory</dd>
+      <dt>ls [-a] [dir]</dt><dd>List files in a directory</dd>
+      <dt>cd &lt;dir&gt;</dt><dd>Change directory (<code>cd ~</code> home, <code>cd ..</code> up)</dd>
+      <dt>mkdir [-p] &lt;dir&gt;</dt><dd>Create a directory</dd>
+      <dt>touch &lt;file&gt;</dt><dd>Create an empty file</dd>
+      <dt>cat &lt;file&gt;…</dt><dd>Show file contents</dd>
+      <dt>write &lt;file&gt; &lt;text&gt;</dt><dd>Write text into a file (creates it if needed)</dd>
+      <dt>edit &lt;file&gt;</dt><dd>Open a file in the editor pane below</dd>
+      <dt>rm [-r] &lt;path&gt;</dt><dd>Delete a file (or a directory with <code>-r</code>)</dd>
+      <dt>cp &lt;src&gt; &lt;dst&gt;</dt><dd>Copy a file</dd>
+      <dt>mv &lt;src&gt; &lt;dst&gt;</dt><dd>Move / rename a file or directory</dd>
+      <dt>wc &lt;file&gt;</dt><dd>Count lines, words and characters</dd>
+      <dt>grep [-i] &lt;pattern&gt; &lt;file&gt;</dt><dd>Show lines matching a pattern</dd>
+      <dt>js &lt;expression&gt;</dt><dd>Run a JavaScript expression and print the result</dd>
+      <dt>git init</dt><dd>Start a Git repo in the current directory</dd>
+      <dt>git status</dt><dd>Show staged, modified and untracked files</dd>
+      <dt>git add &lt;file|.&gt;</dt><dd>Stage changes</dd>
+      <dt>git commit -m "message"</dt><dd>Save a snapshot commit</dd>
+      <dt>git log</dt><dd>Show commit history</dd>
+      <dt>git branch [name]</dt><dd>List branches or create one</dd>
+      <dt>git checkout [-b] &lt;branch&gt;</dt><dd>Switch branch (or create and switch with <code>-b</code>)</dd>
+      <dt>date</dt><dd>Show the current date and time</dd>
+      <dt>whoami</dt><dd>Show the current user</dd>
+      <dt>uname [-a]</dt><dd>Show system name</dd>
+      <dt>neofetch</dt><dd>Show system information</dd>
+      <dt>history</dt><dd>Show commands you have typed</dd>
+      <dt>clear</dt><dd>Clear the screen</dd>
+      <dt>reset</dt><dd>Reset the file system to its fresh state</dd>
+    </dl>
+    <p class="hint">Tips: ↑ / ↓ scrolls command history • Tab completes commands and file names • Click a quick command above to run it.</p>
+    <p class="hint">টিপস: উপরের তীর চিহ্ন দিয়ে আগের কমান্ড, Tab দিয়ে নাম পূরণ করা যায়।</p>
+  </section>
+
+  <section class="terminal-wrap" aria-label="Terminal">
+    <div class="term-titlebar">
+      <span class="dot red" aria-hidden="true"></span>
+      <span class="dot amber" aria-hidden="true"></span>
+      <span class="dot green" aria-hidden="true"></span>
+      <span class="term-title">nayon@gitora — web terminal</span>
+    </div>
+    <div id="terminal" class="terminal" aria-live="polite" tabindex="0"></div>
+    <div class="input-line">
+      <label id="promptLabel" class="prompt" for="cmdInput">nayon@gitora:~$</label>
+      <input id="cmdInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command input">
+    </div>
+  </section>
+
+  <section id="editorPane" class="editor hidden" aria-label="File editor">
+    <div class="editor-head">
+      <h2>File Editor / ফাইল এডিটর</h2>
+      <button id="editorClose" class="btn small" type="button">Close</button>
+    </div>
+    <label class="editor-label">File
+      <input id="editorFile" type="text" spellcheck="false" aria-label="File name">
+    </label>
+    <textarea id="editorText" rows="10" spellcheck="false" aria-label="File contents"></textarea>
+    <div class="editor-actions">
+      <button id="editorSave" class="btn primary" type="button">Save file</button>
+      <span id="editorStatus" class="hint" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Gitora v1.0 — free &amp; open source by <a href="https://github.com/NayonCodeX">NayonCodeX</a> • Works offline • Your files stay on your device (localStorage).</p>
+  <p>গিটোরা — অফলাইনে চলে, আপনার ফাইল আপনার ডিভাইসেই থাকে।</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
