@@ -191,18 +191,28 @@
   }
   function ensureDir(parts) {
     var node = fs;
-    parts.forEach(function (seg) {
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (node.type !== 'dir') return null;
       if (!node.children[seg]) node.children[seg] = { type: 'dir', children: {} };
       node = node.children[seg];
-    });
+      if (node.type !== 'dir') return null;
+    }
     return node;
   }
   function fileExists(parts) { var n = getNode(parts); return !!n && n.type === 'file'; }
   function dirExists(parts) { var n = getNode(parts); return !!n && n.type === 'dir'; }
+  /* Returns true on success, false when the target cannot be written:
+     an existing directory must never be replaced by a file, and a path
+     that runs through a file is not a directory. */
   function writeFile(parts, content) {
+    var existing = getNode(parts);
+    if (existing && existing.type === 'dir') return false;
     var parent = ensureDir(parts.slice(0, -1));
+    if (!parent) return false;
     parent.children[parts[parts.length - 1]] = { type: 'file', content: content };
     saveAll();
+    return true;
   }
   function readFile(parts) {
     var n = getNode(parts);
@@ -258,6 +268,26 @@
       return s.slice(1, -1);
     }
     return s;
+  }
+  /* Find an echo redirection operator outside of quotes.
+     Returns {text, op, target} or null when the line has no redirection. */
+  function splitEchoRedir(line) {
+    if (line !== 'echo' && line.indexOf('echo ') !== 0 && line.indexOf('echo\t') !== 0) return null;
+    var quote = null;
+    for (var i = 4; i < line.length; i++) {
+      var ch = line.charAt(i);
+      if (quote) { if (ch === quote) quote = null; continue; }
+      if (ch === '"' || ch === "'") { quote = ch; continue; }
+      if (ch === '>') {
+        var op = '>';
+        var j = i + 1;
+        if (line.charAt(j) === '>') { op = '>>'; j++; }
+        var target = line.slice(j).trim().split(/\s+/)[0] || '';
+        if (!target) return null;
+        return { text: line.slice(4, i), op: op, target: target };
+      }
+    }
+    return null;
   }
 
   /* ---------- git ---------- */
@@ -542,14 +572,19 @@
     saveAll();
     histIndex = -1;
 
-    // echo redirection: echo text > file / >>
-    var redir = line.match(/^(echo)\s+([\s\S]*?)\s*(>>|>)\s*(\S+)\s*$/);
+    // echo redirection: echo text > file / >> — the '>' must sit outside
+    // quotes, so echo "a > b" prints literally instead of writing a file.
+    var redir = splitEchoRedir(line);
     if (redir) {
-      var text = stripQuotes(redir[2].trim());
-      var parts = resolvePath(redir[4]);
-      var existing = redir[3] === '>>' ? (readFile(parts) || '') : '';
-      writeFile(parts, existing + text + '\n');
-      printOk('Wrote to ' + redir[4]);
+      var text = stripQuotes(redir.text.trim());
+      var parts = resolvePath(redir.target);
+      var existing = redir.op === '>>' ? (readFile(parts) || '') : '';
+      if (!writeFile(parts, existing + text + '\n')) {
+        var why = (getNode(parts) && getNode(parts).type === 'dir') ? 'Is a directory' : 'Not a directory';
+        printError('echo: cannot write to \'' + redir.target + '\': ' + why);
+      } else {
+        printOk('Wrote to ' + redir.target);
+      }
       return;
     }
 
@@ -598,7 +633,7 @@
         if (!dirArgs[0]) { printError('usage: mkdir <dir>'); break; }
         var mp = resolvePath(dirArgs[0]);
         if (getNode(mp)) { printError('mkdir: cannot create directory \'' + dirArgs[0] + '\': File exists'); break; }
-        ensureDir(mp);
+        if (!ensureDir(mp)) { printError('mkdir: cannot create directory \'' + dirArgs[0] + '\': Not a directory'); break; }
         saveAll();
         break;
       }
@@ -608,7 +643,7 @@
         var tp = resolvePath(rest[0]);
         var tn = getNode(tp);
         if (tn && tn.type === 'dir') { printError('touch: cannot touch \'' + rest[0] + '\': Is a directory'); break; }
-        if (!tn) writeFile(tp, '');
+        if (!tn && !writeFile(tp, '')) { printError('touch: cannot touch \'' + rest[0] + '\': Not a directory'); break; }
         break;
       }
 
@@ -627,7 +662,10 @@
         if (!rest[0] || rest.length < 2) { printError('usage: write <file> <text>'); break; }
         var wp = resolvePath(rest[0]);
         var wtext = rest.slice(1).join(' ');
-        writeFile(wp, stripQuotes(wtext) + '\n');
+        if (!writeFile(wp, stripQuotes(wtext) + '\n')) {
+          printError('write: cannot write to \'' + rest[0] + '\': ' + ((getNode(wp) && getNode(wp).type === 'dir') ? 'Is a directory' : 'Not a directory'));
+          break;
+        }
         printOk('Wrote ' + rest[0]);
         break;
       }
@@ -649,6 +687,12 @@
         var parent = parentOf(rp);
         delete parent.children[rp[rp.length - 1]];
         saveAll();
+        // deleting the current directory (or one above it) leaves the
+        // prompt pointing at a path that no longer exists — go home.
+        if (rp.length <= cwd.length && rp.every(function (seg, i) { return seg === cwd[i]; })) {
+          cwd = HOME.slice();
+          updatePrompt();
+        }
         printOk('Removed ' + rmArgs[0]);
         break;
       }
@@ -658,7 +702,10 @@
         var sp = resolvePath(rest[0]);
         var srcNode = getNode(sp);
         if (!srcNode || srcNode.type !== 'file') { printError('cp: cannot copy \'' + rest[0] + '\': No such file'); break; }
-        writeFile(resolvePath(rest[1]), srcNode.content);
+        var cpDst = resolvePath(rest[1]);
+        var cpDstNode = getNode(cpDst);
+        if (cpDstNode && cpDstNode.type === 'dir') cpDst = cpDst.concat(sp[sp.length - 1]);
+        if (!writeFile(cpDst, srcNode.content)) { printError('cp: cannot copy to \'' + rest[1] + '\': Not a directory'); break; }
         printOk('Copied ' + rest[0] + ' to ' + rest[1]);
         break;
       }
@@ -669,6 +716,8 @@
         var mvNode = getNode(mvp);
         if (!mvNode) { printError('mv: cannot move \'' + rest[0] + '\': No such file or directory'); break; }
         var dp = resolvePath(rest[1]);
+        var dpNode = getNode(dp);
+        if (dpNode && dpNode.type === 'dir') dp = dp.concat(mvp[mvp.length - 1]);
         var dParent = parentOf(dp);
         if (!dParent) { printError('mv: cannot move to \'' + rest[1] + '\''); break; }
         var copy = JSON.parse(JSON.stringify(mvNode));
@@ -676,6 +725,12 @@
         delete srcParent.children[mvp[mvp.length - 1]];
         dParent.children[dp[dp.length - 1]] = copy;
         saveAll();
+        // moving the current directory (or one above it) leaves the
+        // prompt pointing at a path that no longer exists — follow it.
+        if (mvp.length <= cwd.length && mvp.every(function (seg, i) { return seg === cwd[i]; })) {
+          cwd = dp.concat(cwd.slice(mvp.length));
+          updatePrompt();
+        }
         printOk('Moved ' + rest[0] + ' to ' + rest[1]);
         break;
       }
@@ -777,7 +832,10 @@
     var name = editorFile.value.trim();
     if (!name) { editorStatus.textContent = 'Give the file a name first.'; return; }
     var parts = resolvePath(name);
-    writeFile(parts, editorText.value);
+    if (!writeFile(parts, editorText.value)) {
+      editorStatus.textContent = 'Cannot save: ' + name + ' is a directory or its path runs through a file.';
+      return;
+    }
     editorPath = parts;
     editorStatus.textContent = 'Saved ' + name + ' at ' + new Date().toLocaleTimeString();
     printOk('Saved ' + name + ' from the editor.');

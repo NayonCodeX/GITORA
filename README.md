@@ -6,13 +6,15 @@ use Git, and run JavaScript — all on your device, no account, no server, no in
 
 > গিটোরা — ব্রাউজারে টার্মিনাল। অফলাইনে চলে, আপনার ফাইল আপনার ডিভাইসেই থাকে। কোনো অ্যাকাউন্ট লাগে না।
 
+## 🌐 Live Demo
+
+**[Try Gitora live](https://nayoncodex.github.io/GITORA/)** — the terminal runs directly in your browser via GitHub Pages, no download needed.
+
 ## ⬇️ Download
 
 **[⬇️ Download Gitora (ZIP)](https://github.com/NayonCodeX/GITORA/archive/refs/heads/main.zip)** — one click, the whole app downloads as a ZIP file. Unzip it and double-click `index.html`.
 
 Or on GitHub: click the green **Code** button → **Download ZIP**.
-
-**🌐 Use it online (no download needed):** https://nayoncodex.github.io/GITORA/
 
 ## ✨ Features
 
@@ -77,8 +79,6 @@ Anyone can download and use it — no build step, no install, no server:
 3. **Install (optional):** In Chrome/Edge on Android or desktop, use the **Install** button in the app (or the browser's "Install app" menu) to add it to your home screen. It then works offline.
 4. **Use:** Try `ls`, `cat welcome.txt`, `cd projects/hello`, then `git init`, `git add .`, `git commit -m "first commit"`, `git log`.
 
-> **Live app:** https://nayoncodex.github.io/GITORA/ — the terminal runs directly in your browser via GitHub Pages, no download needed.
-
 ## 🗂 Files
 
 | File | What it does |
@@ -101,10 +101,7 @@ Plain HTML, CSS and JavaScript — no framework, no build step, no dependencies.
 
 ## 👤 Author
 
-**Nayon Ahamed — NayonCodeX**
-- GitHub: https://github.com/NayonCodeX
-- Email: treadingnayon@gmail.com
-- Company: NayonCodeX Technologies, Bangladesh
+Made by Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX) — [Facebook](https://facebook.com/NayonAhamedOfficial)
 
 ## 📄 License
 

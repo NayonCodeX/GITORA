@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://github.com/NayonCodeX/GITORA
+Sitemap: https://nayoncodex.github.io/GITORA/sitemap.xml

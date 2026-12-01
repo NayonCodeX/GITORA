@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b0f0a"/><rect x="56" y="56" width="400" height="400" rx="64" fill="none" stroke="#4ade80" stroke-width="16"/><path d="M140 180 L230 256 L140 332" stroke="#4ade80" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="308" width="130" height="36" rx="8" fill="#fbbf24"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b0f0a"/>
+  <!-- terminal window -->
+  <rect x="56" y="72" width="400" height="340" rx="28" fill="#11160f" stroke="#2a3a24" stroke-width="6"/>
+  <!-- titlebar dots -->
+  <circle cx="100" cy="116" r="12" fill="#f87171"/>
+  <circle cx="136" cy="116" r="12" fill="#fbbf24"/>
+  <circle cx="172" cy="116" r="12" fill="#4ade80"/>
+  <!-- prompt -->
+  <path d="M128 208 L192 264 L128 320" stroke="#4ade80" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="212" y="292" width="112" height="30" rx="10" fill="#4ade80"/>
+  <!-- git branch badge -->
+  <circle cx="388" cy="372" r="56" fill="#fbbf24" stroke="#0b0f0a" stroke-width="10"/>
+  <g stroke="#0b0f0a" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M373 350 V380"/>
+    <path d="M403 365 A22 22 0 0 1 381 387"/>
+  </g>
+  <circle cx="403" cy="357" r="8" fill="#0b0f0a"/>
+  <circle cx="373" cy="387" r="8" fill="#0b0f0a"/>
+</svg>

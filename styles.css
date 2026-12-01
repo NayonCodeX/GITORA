@@ -125,6 +125,9 @@ main { max-width: 960px; margin: 0 auto; padding: 14px; }
 .editor input:focus, .editor textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .editor-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
 footer { max-width: 960px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 13px; text-align: center; }
+.credit-title { margin: 0 0 2px; font-size: 14px; font-weight: 700; color: var(--text); }
+.credit-links { margin: 0 0 10px; }
+.credit-links a { margin: 0 4px; }
 @media (max-width: 480px) {
   .brand h1 { font-size: 18px; }
   .brand small { display: none; }
