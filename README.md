@@ -1,25 +1,28 @@
+<div align="center">
+
 # 💻 Gitora — Terminal & Git Playground
 
-**Gitora** is a free, offline-first web terminal by [Nayon Ahamed — NayonCodeX](https://github.com/NayonCodeX).
-A personal Android terminal inspired by Termux, rebuilt for the browser: run Linux-like commands, manage files,
-use Git, and run JavaScript — all on your device, no account, no server, no install needed.
+**A free, offline-first web terminal — Linux-like commands, a virtual file system, Git and JavaScript, all in your browser.**
+
+[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](https://github.com/NayonCodeX/GITORA/releases/tag/v1.1.0)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-installable-purple)](https://nayoncodex.github.io/GITORA/)
+[![Platform](https://img.shields.io/badge/platform-Web-lightgrey)](https://nayoncodex.github.io/GITORA/)
+
+[🌐 **Live Demo**](https://nayoncodex.github.io/GITORA/) &nbsp;·&nbsp; [⬇️ **Download Gitora (ZIP)**](https://github.com/NayonCodeX/GITORA/archive/refs/heads/main.zip)
+
+![Gitora preview](og-image.png)
+
+</div>
 
 > গিটোরা — ব্রাউজারে টার্মিনাল। অফলাইনে চলে, আপনার ফাইল আপনার ডিভাইসেই থাকে। কোনো অ্যাকাউন্ট লাগে না।
 
-## 🌐 Live Demo
-
-**[Try Gitora live](https://nayoncodex.github.io/GITORA/)** — the terminal runs directly in your browser via GitHub Pages, no download needed.
-
-## ⬇️ Download
-
-**[⬇️ Download Gitora (ZIP)](https://github.com/NayonCodeX/GITORA/archive/refs/heads/main.zip)** — one click, the whole app downloads as a ZIP file. Unzip it and double-click `index.html`.
-
-Or on GitHub: click the green **Code** button → **Download ZIP**.
+A personal Android terminal inspired by Termux, rebuilt for the browser: run Linux-like commands, manage files, use Git, and run JavaScript — all on your device, no account, no server, no install needed.
 
 ## ✨ Features
 
 - **💻 Real working terminal** — a command parser that actually runs commands, not a demo
-- **📁 Virtual file system** — `ls`, `cd`, `mkdir`, `touch`, `cat`, `write`, `rm`, `cp`, `mv`, `wc`, `grep` — files are saved in localStorage and survive reloads
+- **📁 Virtual file system** — `ls`, `cd`, `mkdir`, `touch`, `cat`, `write`, `rm`, `cp`, `mv`, `wc`, `grep`, `find`, `tree` — files are saved in localStorage and survive reloads
 - **📝 File editor** — `edit <file>` opens any file in the editor pane below the terminal
 - **🔀 Git simulation** — `git init`, `git status`, `git add`, `git commit -m "msg"`, `git log`, `git branch`, `git checkout -b` with real commit objects (hash, message, timestamp, file snapshot) stored on your device
 - **⚡ JavaScript runner** — `js <expression>` evaluates JavaScript and prints the result (the Node.js stand-in)
@@ -29,6 +32,10 @@ Or on GitHub: click the green **Code** button → **Download ZIP**.
 - **⬇ Export / ⬆ Import** — back up and restore your whole virtual file system as JSON
 - **📱 Mobile-first, responsive** — dark terminal theme, designed for phones first
 - **🌐 Bangla + English** — UI text in both languages where sensible
+
+## 📸 Preview
+
+The banner above is the app's preview image. The best way to see Gitora is the **[live demo](https://nayoncodex.github.io/GITORA/)** — it runs entirely in your browser, no download needed.
 
 ## ⌨️ Commands
 
@@ -49,6 +56,8 @@ Or on GitHub: click the green **Code** button → **Download ZIP**.
 | `mv <src> <dst>` | Move / rename a file or directory |
 | `wc <file>` | Count lines, words and characters |
 | `grep [-i] <pattern> <file>` | Show lines matching a pattern |
+| `find <pattern>` | Search file names under the current directory |
+| `tree [dir]` | Show the directory tree |
 | `js <expression>` | Run JavaScript and print the result |
 | `git init` | Start a Git repo in the current directory |
 | `git status` | Show staged, modified and untracked files |
@@ -65,19 +74,19 @@ Or on GitHub: click the green **Code** button → **Download ZIP**.
 | `clear` | Clear the screen |
 | `reset` | Reset the file system to its fresh state |
 
-## 🚀 How to use (download & run)
+## 🚀 Install & Use
 
-Anyone can download and use it — no build step, no install, no server:
+No build step, no install, no server — anyone can download and use it:
 
-1. **Download:** Click the green **Code** button on GitHub → **Download ZIP**, unzip it.
+1. **Download:** click the green **Code** button on GitHub → **Download ZIP** (or use the [direct ZIP link](https://github.com/NayonCodeX/GITORA/archive/refs/heads/main.zip)), then unzip it.
    Or clone it:
    ```bash
    git clone https://github.com/NayonCodeX/GITORA.git
    cd GITORA
    ```
-2. **Open:** Double-click `index.html` — the terminal opens in your browser.
-3. **Install (optional):** In Chrome/Edge on Android or desktop, use the **Install** button in the app (or the browser's "Install app" menu) to add it to your home screen. It then works offline.
-4. **Use:** Try `ls`, `cat welcome.txt`, `cd projects/hello`, then `git init`, `git add .`, `git commit -m "first commit"`, `git log`.
+2. **Open:** double-click `index.html` — the terminal opens in your browser.
+3. **Install on your phone (optional):** in Chrome/Edge on Android or desktop, use the **Install** button in the app (or the browser's "Install app" menu) to add it to your home screen. It then works offline.
+4. **Use:** try `ls`, `cat welcome.txt`, `cd projects/hello`, then `git init`, `git add .`, `git commit -m "first commit"`, `git log`.
 
 ## 🗂 Files
 
@@ -89,7 +98,9 @@ Anyone can download and use it — no build step, no install, no server:
 | `manifest.json` | PWA manifest (installable) |
 | `sw.js` | Service worker (offline cache) |
 | `icon.svg` | App icon (terminal prompt) |
+| `og-image.png` | Preview / social-sharing image |
 | `sitemap.xml` / `robots.txt` | Search-engine discoverability |
+| `LICENSE` | GNU General Public License v3.0 |
 
 ## 🔒 Privacy
 
@@ -99,10 +110,16 @@ Your files, Git repos and command history are stored **only on your device** (lo
 
 Plain HTML, CSS and JavaScript — no framework, no build step, no dependencies.
 
-## 👤 Author
+## 👤 Credit
 
-Made by Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX) — [Facebook](https://facebook.com/NayonAhamedOfficial)
+<div align="center">
+
+**Made by Nayon Ahamed · NayonCodeX**
+
+[GitHub](https://github.com/NayonCodeX) · [Facebook](https://facebook.com/NayonAhamedOfficial)
+
+</div>
 
 ## 📄 License
 
-Open-source under the **GNU General Public License v3.0 (GPL-3.0)** — free to use, share and modify under its terms.
+Open-source under the **GNU General Public License v3.0 (GPL-3.0)** — free to use, share and modify under its terms. See [LICENSE](LICENSE).

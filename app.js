@@ -507,7 +507,7 @@
   }
 
   /* ---------- commands ---------- */
-  var COMMANDS = ['help', 'echo', 'pwd', 'ls', 'cd', 'mkdir', 'touch', 'cat', 'write', 'edit', 'rm', 'cp', 'mv', 'wc', 'grep', 'js', 'git', 'date', 'whoami', 'uname', 'neofetch', 'history', 'clear', 'reset'];
+  var COMMANDS = ['help', 'echo', 'pwd', 'ls', 'cd', 'mkdir', 'touch', 'cat', 'write', 'edit', 'rm', 'cp', 'mv', 'wc', 'grep', 'find', 'tree', 'js', 'git', 'date', 'whoami', 'uname', 'neofetch', 'history', 'clear', 'reset'];
 
   function cmdHelp() {
     printLines([
@@ -529,6 +529,8 @@
       '  mv <src> <dst>       move / rename a file or directory',
       '  wc <file>            count lines, words, characters',
       '  grep [-i] <pat> <file>  show matching lines',
+      '  find <pattern>       search file names under this directory',
+      '  tree [dir]           show the directory tree',
       '  js <expression>      run JavaScript, print the result',
       '  git init | status | add | commit | log | branch | checkout',
       '  date                 current date and time',
@@ -550,9 +552,9 @@
     printLines([
       '                   nayon@gitora',
       '      >_           ─────────────',
-      '    ┌─────┐        OS: GitoraOS 1.0 (Web)',
+      '    ┌─────┐        OS: GitoraOS 1.1 (Web)',
       '    │ >_  │        Host: browser (offline PWA)',
-      '    │     │        Kernel: gitora-sh 1.0',
+      '    │     │        Kernel: gitora-sh 1.1',
       '    └─────┘        Shell: gitora-sh',
       '                   Terminal: Gitora web terminal',
       '  Gitora           User: nayon',
@@ -765,6 +767,36 @@
         break;
       }
 
+      case 'find': {
+        if (!rest[0]) { printError('usage: find <pattern>  e.g. find .txt'); break; }
+        var needle = rest[0].toLowerCase();
+        var hits = allFilesUnder(cwd, '').filter(function (rel) {
+          return rel.toLowerCase().indexOf(needle) !== -1;
+        });
+        if (hits.length === 0) { print('(no matches for "' + rest[0] + '")'); break; }
+        hits.forEach(function (rel) { print('./' + rel); });
+        print(hits.length + ' file(s) found');
+        break;
+      }
+
+      case 'tree': {
+        var treeParts = rest[0] ? resolvePath(rest[0]) : cwd;
+        var treeNode = getNode(treeParts);
+        if (!treeNode || treeNode.type !== 'dir') { printError('tree: ' + (rest[0] || '') + ': No such directory'); break; }
+        print(pathString(treeParts) === '/' ? '/' : pathString(treeParts));
+        (function walk(parts, prefix) {
+          var names = Object.keys(getNode(parts).children).sort();
+          names.forEach(function (name, i) {
+            var child = getNode(parts).children[name];
+            var last = i === names.length - 1;
+            print(prefix + (last ? '└── ' : '├── ') + name + (child.type === 'dir' ? '/' : ''));
+            if (child.type === 'dir') walk(parts.concat(name), prefix + (last ? '    ' : '│   '));
+          });
+        })(treeParts, '');
+        print(countFiles(treeNode) + ' file(s)');
+        break;
+      }
+
       case 'js': {
         var expr = line.slice(2).trim();
         if (!expr) { printError('usage: js <expression>  e.g. js 2 + 3 * 4'); break; }
@@ -784,7 +816,7 @@
 
       case 'whoami': print('nayon'); break;
 
-      case 'uname': print(rest[0] === '-a' ? 'GitoraOS gitora-web 1.0 Web x86_64 GNU/Linux' : 'GitoraOS'); break;
+      case 'uname': print(rest[0] === '-a' ? 'GitoraOS gitora-web 1.1 Web x86_64 GNU/Linux' : 'GitoraOS'); break;
 
       case 'neofetch': cmdNeofetch(); break;
 
@@ -1001,7 +1033,7 @@
   /* ---------- boot ---------- */
   updatePrompt();
   printLines([
-    'Gitora 1.0 — Terminal & Git Playground',
+    'Gitora 1.1 — Terminal & Git Playground',
     'গিটোরা — ব্রাউজারে টার্মিনাল',
     'Type "help" to see every command. Files are saved on this device.',
     ''
